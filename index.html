@@ -647,6 +647,11 @@
   /* LIVE GAME */
   .gram-entry .gi.live{background:rgba(230,69,88,.16);color:#e64558;}
   #live-body{display:flex;flex-direction:column;gap:12px;}
+  .wr-list{display:flex;flex-direction:column;gap:2px;}
+  .wr-li{display:flex;align-items:baseline;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(120,120,140,.18);}
+  .wr-li .wn{width:24px;font-size:12px;opacity:.5;text-align:right;flex:none;}
+  .wr-li .wk{font-size:20px;flex:none;}
+  .wr-li .wm{font-size:15px;opacity:.75;min-width:0;}
   .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;}
   .pf-stats b{display:block;font-size:22px;}
   .pf-stats span{font-size:12px;opacity:.7;}
@@ -700,7 +705,7 @@
   <div class="screen active" id="screen-books">
     <div class="gram-entry big" onclick="openProfile()">
       <div class="gi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 16.5c.6-3 3.1-4.6 6.2-4.6s5.6 1.6 6.2 4.6"/></svg></div>
-      <div class="gt"><b>Профайл</b><span id="pf-entry-sub">Нэвтэрч ахицаа хадгал, чансаа хар</span></div>
+      <div class="gt"><b>Профайл</b><span id="pf-entry-sub">Нэвтэрч ахицаа хадгал</span></div>
       <div class="ga">→</div>
     </div>
 
@@ -772,6 +777,12 @@
     </div>
   </div>
 
+  <!-- WRITE PRACTICE -->
+  <div class="screen" id="screen-wr">
+    <div class="gtop"><div class="close-btn" onclick="wrExit()">←</div><div class="gtitle">Үг бичих</div></div>
+    <div id="wr-body"></div>
+  </div>
+
   <!-- WORDS HUB -->
   <div class="screen" id="screen-home">
     <div class="gtop">
@@ -779,6 +790,7 @@
       <div class="gtitle">Үг ба дасгал</div>
     </div>
     <div class="mode-row" id="wtab-row">
+      <div class="mode-btn" data-tab="write" onclick="wTab('write')">Бичих</div>
       <div class="mode-btn selected" data-tab="test" onclick="wTab('test')">Тест</div>
       <div class="mode-btn" data-tab="flash" onclick="wTab('flash')">Flashcard</div>
     </div>
@@ -815,6 +827,8 @@
       <div class="stat-pill"><b id="stat-mastered">0</b><span>Сурсан үг</span></div>
     </div>
     </div>
+
+    <div id="wpane-write" style="display:none;"></div>
 
     <div id="wpane-flash" style="display:none;">
       <div class="section-title">Бүлэг сонгох</div>
@@ -3421,6 +3435,91 @@ window.gNext = gNext;
 window.gExit = gExit;
 window.gBack = gBack;
 
+
+// ---------- WRITE PRACTICE (in order) ----------
+var WR = {mode:"list", ch:"all", list:[], i:0, shown:false, lock:false};
+function wrHub(){
+  var p = document.getElementById("wpane-write"); if(!p) return;
+  var h = '<div class="section-title">Бүлэг сонгох</div><select class="gs-input" id="wr-ch"><option value="all">Бүх бүлэг (дарааллаар)</option>';
+  DATA.forEach(function(c){ h += '<option value="' + c.ch + '"' + (String(WR.ch) === String(c.ch) ? ' selected' : '') + '>' + c.ch + '-р бүлэг · ' + escapeHtml(c.title) + ' (' + c.words.length + ' үг)</option>'; });
+  h += '</select><div class="lv-hint" style="margin-top:10px">Үгсийг номын дарааллаар, солонгос үг ба ард нь монгол орчуулгатай жагсаалтаар харуулна. Дэвтэр дээрээ хуулж бичнэ.</div>' +
+    '<button class="primary-btn" id="wr-start" style="margin-top:12px">Жагсаалт харах →</button>';
+  p.innerHTML = h;
+  document.getElementById("wr-ch").onchange = function(){ WR.ch = this.value; };
+  document.getElementById("wr-start").onclick = wrStart;
+}
+function wrStart(){
+  WR.list = [];
+  DATA.forEach(function(c){ if(WR.ch === "all" || String(c.ch) === String(WR.ch)) c.words.forEach(function(w){ WR.list.push({kr:w[0], mn:w[1], ch:c.ch}); }); });
+  WR.i = 0; WR.shown = false; WR.lock = false;
+  showScreen("screen-wr");
+  if(WR.mode === "list") wrList(); else wrShow();
+}
+function wrExit(){ showScreen("screen-home"); wTab("write"); }
+function wrList(){
+  var b = document.getElementById("wr-body"), h = '';
+  DATA.forEach(function(c){
+    if(!(WR.ch === "all" || String(c.ch) === String(WR.ch))) return;
+    h += '<div class="section-title">' + c.ch + '-р бүлэг · ' + escapeHtml(c.title) + '</div><div class="wr-list">';
+    c.words.forEach(function(w, i){
+      h += '<div class="wr-li"><span class="wn">' + (i + 1) + '</span><b class="wk">' + escapeHtml(w[0]) + '</b><span class="wm">' + escapeHtml(w[1]) + '</span></div>';
+    });
+    h += '</div>';
+  });
+  b.innerHTML = h + '<button class="ghost-btn" style="width:100%;margin-top:12px" onclick="wrExit()">Буцах</button>';
+  window.scrollTo(0, 0);
+}
+function wrNorm(t){ return String(t || "").replace(/\s+/g, "").toLowerCase(); }
+function wrOk(inp, kr){
+  var a = wrNorm(inp); if(!a) return false;
+  if(a === wrNorm(kr)) return true;
+  return kr.indexOf("/") > -1 && kr.split("/").some(function(x){ return wrNorm(x) === a; });
+}
+function wrShow(){
+  var b = document.getElementById("wr-body"), n = WR.list.length;
+  if(WR.i >= n){
+    b.innerHTML = '<div class="lv-card center"><div class="section-title">Дууслаа</div><div class="lv-hint">' + n + ' үгийг бичлээ.</div></div>' +
+      '<button class="primary-btn" id="wr-again" style="width:100%">Дахин эхлэх</button><button class="ghost-btn" style="width:100%" onclick="wrExit()">Буцах</button>';
+    document.getElementById("wr-again").onclick = function(){ WR.i = 0; WR.shown = false; wrShow(); };
+    return;
+  }
+  var w = WR.list[WR.i], see = WR.mode === "see" || WR.shown;
+  WR.lock = false;
+  b.innerHTML = '<div class="lv-top"><span>' + (WR.i + 1) + ' / ' + n + '</span><b>' + w.ch + '-р бүлэг</b></div>' +
+    '<div class="qcard"><div class="gsub" style="font-size:20px;margin:0 0 8px">' + escapeHtml(w.mn) + '</div>' +
+    (see ? '<div class="word" style="font-size:' + (w.kr.length > 10 ? '26px' : '38px') + '">' + escapeHtml(w.kr) + '</div>' : '<div class="word" style="font-size:30px;opacity:.35">? ? ?</div>') + '</div>' +
+    '<input class="gs-input" id="wr-in" lang="ko" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Солонгосоор бич">' +
+    '<div class="lv-msg" id="wr-fb"></div>' +
+    '<button class="primary-btn" id="wr-chk" style="width:100%">Шалгах</button>' +
+    '<div class="mode-row" style="margin-top:8px"><div class="mode-btn" id="wr-prev">← Өмнөх</div>' +
+    (WR.mode === "hide" && !WR.shown ? '<div class="mode-btn" id="wr-peek">Харах</div>' : '<div class="mode-btn" id="wr-skip">Алгасах →</div>') + '</div>';
+  var inp = document.getElementById("wr-in");
+  function check(){
+    if(WR.lock) return;
+    var fb = document.getElementById("wr-fb");
+    if(wrOk(inp.value, w.kr)){
+      WR.lock = true; fb.textContent = "Зөв"; fb.style.color = "#16a34a";
+      WR.i++; WR.shown = false; setTimeout(wrShow, 550);
+    } else if(wrNorm(inp.value)){
+      fb.textContent = "Буруу. Дахин бич."; fb.style.color = "#dc2626";
+      if(WR.mode === "hide" && !WR.shown){ WR.shown = true; setTimeout(function(){ wrShowKeep(inp.value); }, 0); }
+    }
+  }
+  document.getElementById("wr-chk").onclick = check;
+  inp.onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); check(); } };
+  document.getElementById("wr-prev").onclick = function(){ if(WR.i > 0){ WR.i--; WR.shown = false; wrShow(); } };
+  var sk = document.getElementById("wr-skip"); if(sk) sk.onclick = function(){ WR.i++; WR.shown = false; wrShow(); };
+  var pk = document.getElementById("wr-peek"); if(pk) pk.onclick = function(){ WR.shown = true; wrShow(); };
+  if(see && canSpeak()) { try{ speakKo(w.kr); }catch(e){} }
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 50);
+}
+function wrShowKeep(v){
+  wrShow();
+  var i = document.getElementById("wr-in"); if(i){ i.value = ""; i.focus(); }
+  var fb = document.getElementById("wr-fb"); if(fb){ fb.textContent = "Буруу. Зөв хариуг хараад дахин бич."; fb.style.color = "#dc2626"; }
+}
+window.wrExit = wrExit;
+
 // ---------- NAV: MENU / WORDS HUB ----------
 var wCurTab = "test";
 function goMenu(){ showScreen("screen-menu"); }
@@ -3435,7 +3534,9 @@ function wTab(tab){
   });
   document.getElementById("wpane-test").style.display = tab === "test" ? "block" : "none";
   document.getElementById("wpane-flash").style.display = tab === "flash" ? "block" : "none";
-  if(tab === "test"){ refreshHomeStats(); updateStartBtn(); }
+  document.getElementById("wpane-write").style.display = tab === "write" ? "block" : "none";
+  if(tab === "write"){ wrHub(); }
+  else if(tab === "test"){ refreshHomeStats(); updateStartBtn(); }
   else { renderFGrid(); fUpdateStart(); fRefreshStats(); }
 }
 
@@ -4228,7 +4329,7 @@ function pfRecordGame(m){
 }
 function pfRefreshEntry(){
   var el = document.getElementById("pf-entry-sub");
-  if(el) el.textContent = PF.s ? (PF.s.name + " · ахиц хадгалагдаж байна") : "Нэвтэрч ахицаа хадгал, чансаа хар";
+  if(el) el.textContent = PF.s ? (PF.s.name + " · ахиц хадгалагдаж байна") : "Нэвтэрч ахицаа хадгал";
 }
 function pfBody(){ return document.getElementById("pf-body"); }
 function openProfile(){ showScreen("screen-profile"); PF.askOut = false; pfRender(); }
