@@ -3001,7 +3001,10 @@ var SWIPE_BACK = {
   "screen-gsearch": function(){ gsClose(); },
   "screen-gdetail": function(){ gdBack(); },
   "screen-irr": function(){ goBooks(); },
-  "screen-num": function(){ goBooks(); }
+  "screen-num": function(){ goBooks(); },
+  "screen-profile": function(){ goBooks(); },
+  "screen-wr": function(){ wrExit(); },
+  "screen-live": function(){ if(!LV.code) lvLeave(); }
 };
 function swipeBack(){
   var el = document.querySelector(".screen.active");
