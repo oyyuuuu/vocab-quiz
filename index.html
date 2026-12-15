@@ -34,28 +34,28 @@
   }
   @media (prefers-color-scheme: light){
     :root:not([data-theme="dark"]){
-      --bg:#f4f5fb;
+      --bg:#f3f5fb;
       --bg2:#ffffff;
       --card:#ffffff;
-      --card-hi:#eef0fb;
-      --text:#1b1f2e;
-      --muted:#696f85;
-      --accent:#6a4bff;
-      --accent2:#ff3f8d;
+      --card-hi:#eceefb;
+      --text:#1c2140;
+      --muted:#6f7590;
+      --accent:#5b4bff;
+      --accent2:#ff6fa5;
       --good:#1fae6c;
       --bad:#e64558;
       --gold:#e0a429;
     }
   }
   :root[data-theme="light"]{
-    --bg:#f4f5fb;
+    --bg:#f3f5fb;
     --bg2:#ffffff;
     --card:#ffffff;
-    --card-hi:#eef0fb;
-    --text:#1b1f2e;
-    --muted:#696f85;
-    --accent:#6a4bff;
-    --accent2:#ff3f8d;
+    --card-hi:#eceefb;
+    --text:#1c2140;
+    --muted:#6f7590;
+    --accent:#5b4bff;
+    --accent2:#ff6fa5;
     --good:#1fae6c;
     --bad:#e64558;
     --gold:#e0a429;
@@ -447,12 +447,12 @@
     -webkit-tap-highlight-color:transparent;
   }
   .gram-entry:active{transform:scale(.985);}
-  .gram-entry .gi{
+  .gram-entry .gi, .tile .gi{
     width:32px;height:32px;border-radius:10px;flex-shrink:0;
     background:rgba(255,159,67,.16);color:#ff9f43;
     display:flex;align-items:center;justify-content:center;
   }
-  .gram-entry .gi svg{width:18px;height:18px;display:block;}
+  .gram-entry .gi svg, .tile .gi svg{width:18px;height:18px;display:block;}
   .gram-entry .gt{flex:1;min-width:0;}
   .gram-entry .gt b{display:block;font-size:14px;}
   .gram-entry .gt span{font-size:11.5px;color:var(--muted);}
@@ -544,7 +544,7 @@
   .gram-entry.big .gi svg{width:22px;height:22px;}
   .gram-entry.big .gt b{font-size:16px;margin-bottom:2px;}
   .gram-entry.big .gt span{font-size:12.5px;line-height:1.4;display:block;}
-  .gram-entry .gi.words{background:rgba(124,92,255,.16);color:#7c5cff;}
+  .gram-entry .gi.words, .tile .gi.words{background:rgba(124,92,255,.16);color:#7c5cff;}
   #wpane-flash .primary-btn{width:100%;display:block;}
   .fcard{
     background:var(--card);
@@ -576,7 +576,7 @@
   .fcard{touch-action:none;-webkit-touch-callout:none;overscroll-behavior:contain;}
 
   /* LISTENING */
-  .gram-entry .gi.listen{background:rgba(47,212,128,.16);color:#2fd480;}
+  .gram-entry .gi.listen, .tile .gi.listen{background:rgba(47,212,128,.16);color:#2fd480;}
   .lcard{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
   .lcard .lh{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
   .lcard .lh b{font-size:14px;}
@@ -586,7 +586,7 @@
   .lerr{margin-top:8px;font-size:12px;color:var(--bad);line-height:1.4;}
 
   /* BOOKS */
-  .gram-entry .gi.bk{background:rgba(124,92,255,.16);color:#7c5cff;font-weight:800;font-size:20px;}
+  .gram-entry .gi.bk, .tile .gi.bk{background:rgba(124,92,255,.16);color:#7c5cff;font-weight:800;font-size:20px;}
   .gram-entry.soon{opacity:.5;cursor:default;}
   .gram-entry.soon:active{transform:none;}
   .soon-tag{font-size:11px;color:var(--muted);background:var(--card-hi);padding:4px 10px;border-radius:99px;white-space:nowrap;}
@@ -619,7 +619,7 @@
   .gram-entry .ga{display:none;}
 
   /* IRREGULAR VERBS */
-  .gram-entry .gi.irr{background:rgba(255,92,154,.16);color:#ff5c9a;}
+  .gram-entry .gi.irr, .tile .gi.irr{background:rgba(255,92,154,.16);color:#ff5c9a;}
   .irow.nk-h .f{color:#3bb7ff !important;}
   .irow.nk-s .f{color:#ff9a3c !important;}
   .nsub{margin:16px 0 4px;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:800;}
@@ -631,7 +631,7 @@
   .ntag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700;white-space:nowrap;}
   .ntag.h{background:rgba(59,183,255,.18);color:#1d8fd6;}
   .ntag.s{background:rgba(255,154,60,.2);color:#d9741a;}
-  .gram-entry .gi.num{background:rgba(59,183,255,.16);color:#3bb7ff;}
+  .gram-entry .gi.num, .tile .gi.num{background:rgba(59,183,255,.16);color:#3bb7ff;}
   .ig-h{font-size:12px;font-weight:800;margin:14px 0 4px;color:var(--accent);}
   .ig-h.reg{color:var(--muted);}
   .irow{display:grid;grid-template-columns:1fr 1.15fr 1.1fr;gap:8px;align-items:center;padding:7px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -645,8 +645,104 @@
   #screen-iquiz .qcard .prompt{margin-top:22px;}
 
   /* LIVE GAME */
-  .gram-entry .gi.live{background:rgba(230,69,88,.16);color:#e64558;}
+  .gram-entry .gi.live, .tile .gi.live{background:rgba(230,69,88,.16);color:#e64558;}
   #live-body{display:flex;flex-direction:column;gap:12px;}
+  .home-sec{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 4px 8px;}
+  .home-sec:first-of-type{margin-top:4px;}
+  .tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;}
+  .tile{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer;min-width:0;}
+  .tile .gi{margin-bottom:6px;}
+  .tile b{font-size:15px;line-height:1.25;}
+  .tile span{font-size:12px;color:var(--muted);line-height:1.3;}
+  .tile:active{transform:scale(.98);}
+  /* ===== Design A ===== */
+  @media (min-width:820px){
+    .wrap{max-width:900px;padding-top:28px;}
+    .hero2{padding:28px 30px 26px;border-radius:30px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:"hi goal" "h1 goal";align-items:center;column-gap:30px;}
+    .hero2 .hi{grid-area:hi;align-self:end;font-size:16px;}
+    .hero2 .h1{grid-area:h1;font-size:32px;margin:6px 0 0;align-self:start;}
+    .hero2 .goal{grid-area:goal;}
+    .bk-grid{gap:18px;}
+    .bkc{padding:18px;}
+    .bkc .cover{height:110px;font-size:48px;}
+    .bkc b{font-size:18px;}.bkc span{font-size:13px;}
+    .tile-grid.g3{grid-template-columns:repeat(5,1fr);gap:14px;}
+    .tile-grid.g3 .tile{padding:16px 14px;}
+    .tile-grid.g3 .tile b{font-size:14px;}
+    .tile-grid.g3 .tile span{font-size:12px;}
+    .ch-grid{grid-template-columns:repeat(3,1fr);}
+    .screen:not(#screen-books):not(#screen-menu):not(#screen-home):not(#screen-profile):not(#screen-grammar):not(#screen-class){max-width:640px;width:100%;margin-left:auto;margin-right:auto;}
+    #screen-menu,#screen-profile,#screen-class{max-width:720px;width:100%;margin-left:auto;margin-right:auto;}
+    .tabbar{max-width:520px;}
+    .gram-entry:hover,.bkc:hover,.tile:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(60,50,140,.16);}
+    .gram-entry,.bkc,.tile{transition:transform .15s,box-shadow .15s;}
+  }
+  header.top{display:none;}
+  .wrap{padding-top:calc(14px + env(safe-area-inset-top,0px));}
+  body{background:radial-gradient(900px 500px at 10% -10%,rgba(91,75,255,.10),transparent 60%),var(--bg);}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{background:radial-gradient(1100px 600px at 10% -10%,rgba(124,92,255,.35),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(255,92,154,.25),transparent 55%),var(--bg);}}
+  .hero2{background:linear-gradient(140deg,#5b4bff,#8a5cff 60%,#ff6fa5);color:#fff;border-radius:26px;padding:20px 18px 18px;margin-bottom:14px;box-shadow:0 14px 30px rgba(91,75,255,.28);}
+  .hero2 .hi{font-size:14px;opacity:.88;}
+  .hero2 .h1{font-size:23px;font-weight:800;margin:4px 0 14px;line-height:1.2;}
+  .goal{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.18);border-radius:18px;padding:11px 14px;}
+  .ring{width:52px;height:52px;border-radius:50%;background:conic-gradient(#fff 0 0%,rgba(255,255,255,.3) 0);display:grid;place-items:center;flex:none;}
+  .ring i{width:39px;height:39px;border-radius:50%;background:#7656ff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;}
+  .goal b{display:block;font-size:15px;}
+  .goal span{font-size:12px;opacity:.88;}
+  .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px;}
+  .bkc{background:var(--card);border-radius:22px;padding:13px;box-shadow:0 8px 22px rgba(60,50,140,.10);cursor:pointer;min-width:0;}
+  .bkc .cover{height:78px;border-radius:14px;display:grid;place-items:center;font-size:36px;font-weight:800;color:#fff;margin-bottom:10px;}
+  .bkc .c1{background:linear-gradient(135deg,#5b4bff,#8a7bff);}
+  .bkc .c2{background:linear-gradient(135deg,#ff6fa5,#ff9a76);}
+  .bkc b{font-size:15px;display:block;}
+  .bkc span{font-size:12px;color:var(--muted);display:block;margin-top:2px;}
+  .bkc .bar{height:6px;background:var(--card-hi);border-radius:3px;margin-top:9px;overflow:hidden;}
+  .bkc .bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#5b4bff,#ff6fa5);}
+  .bkc:active,.tile:active{transform:scale(.98);}
+  .tile{border:0;box-shadow:0 5px 16px rgba(60,50,140,.09);border-radius:18px;}
+  .tile-grid.g3{grid-template-columns:repeat(3,1fr);gap:9px;}
+  .tile-grid.g3 .tile{padding:12px 10px;}
+  .tile-grid.g3 .tile b{font-size:13px;}
+  .tile-grid.g3 .tile span{font-size:11px;}
+  .gram-entry,.lv-card,.cl-mem,.cl-msg{border:0;box-shadow:0 5px 16px rgba(60,50,140,.08);}
+  .gram-entry{border-radius:18px;}
+  .tabbar{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;background:var(--card);border-radius:26px;box-shadow:0 10px 30px rgba(40,30,120,.22);padding:8px 6px;justify-content:space-around;z-index:50;}
+  body.tb-on .tabbar{display:flex;}
+  body.tb-on .wrap{padding-bottom:104px;}
+  .tabbar .tb{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .tabbar .tb i{display:grid;place-items:center;width:34px;height:30px;border-radius:11px;margin:0 auto 2px;position:relative;font-style:normal;}
+  .tabbar .tb svg{width:19px;height:19px;}
+  .tabbar .tb.on{color:var(--accent);}
+  .tabbar .tb.on i{background:var(--accent);color:#fff;}
+  .tabbar .tb.has i svg{display:none;}
+  .tabbar .tb.has i{background:var(--card-hi);color:var(--accent);font-weight:800;}
+  .tabbar .tb.has.on i{background:var(--accent);color:#fff;}
+  #lv-code-in:not(:placeholder-shown){font-size:26px;letter-spacing:.35em;text-align:center;font-weight:800;}
+  .pf-bar{display:flex;justify-content:flex-end;margin-bottom:6px;}
+  .pf-btn{display:flex;align-items:center;gap:6px;height:34px;min-width:34px;padding:0 9px;border-radius:17px;border:1px solid rgba(120,120,140,.25);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;justify-content:center;}
+  .pf-btn svg{width:17px;height:17px;}
+  .pf-btn.on{background:var(--accent, #7c5cff);color:#fff;border-color:transparent;}
+  .lv-dots{display:block;margin:6px auto;background:none;border:0;color:var(--muted, #888);font-size:22px;letter-spacing:3px;opacity:.55;cursor:pointer;padding:2px 14px;}
+  .cl-list{max-height:52vh;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column;gap:6px;}
+  .cl-msg{background:var(--card);border:1px solid rgba(120,120,140,.18);border-radius:12px;padding:8px 11px;max-width:88%;align-self:flex-start;}
+  .cl-msg.mine{align-self:flex-end;background:rgba(124,92,255,.14);}
+  .cl-mh{font-size:12px;opacity:.75;display:flex;gap:6px;align-items:baseline;}
+  .cl-mh i{font-style:normal;color:#fff;background:var(--accent,#7c5cff);border-radius:6px;padding:0 5px;font-size:10px;}
+  .cl-del{margin-left:auto;cursor:pointer;color:#dc2626;font-size:16px;}
+  .cl-mt{font-size:15px;margin-top:2px;word-break:break-word;white-space:pre-wrap;}
+  .cl-inbar{display:flex;gap:8px;align-items:center;}
+  .cl-inbar .gs-input{margin:0;flex:1;min-width:0;}
+  .cl-inbar .primary-btn{width:auto;flex:none;padding:12px 16px;}
+  .cl-mem{background:var(--card);border:1px solid rgba(120,120,140,.18);border-radius:12px;padding:10px 12px;}
+  .cl-mem.off{opacity:.55;}
+  .cl-mem i{font-style:normal;font-size:11px;opacity:.7;}
+  .cl-mr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .cl-acts{margin-left:auto;display:flex;gap:12px;font-size:13px;}
+  .cl-acts a{cursor:pointer;color:var(--accent,#7c5cff);}
+  .cl-acts a.cl-kick{color:#dc2626;}
+  .cl-det{margin-top:8px;}
+  .cl-tools{display:flex;gap:8px;}
+  .cl-tools .ghost-btn{flex:1;}
   .wr-list{display:flex;flex-direction:column;gap:2px;}
   .wr-li{display:flex;align-items:baseline;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(120,120,140,.18);}
   .wr-li .wn{width:24px;font-size:12px;opacity:.5;text-align:right;flex:none;}
@@ -703,54 +799,28 @@
 
   <!-- BOOKS (landing) -->
   <div class="screen active" id="screen-books">
-    <div class="gram-entry big" onclick="openProfile()">
-      <div class="gi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 16.5c.6-3 3.1-4.6 6.2-4.6s5.6 1.6 6.2 4.6"/></svg></div>
-      <div class="gt"><b>Профайл</b><span id="pf-entry-sub">Нэвтэрч ахицаа хадгал</span></div>
-      <div class="ga">→</div>
+    <div class="hero2">
+      <div class="hi" id="hm-hi">Сайн уу</div>
+      <div class="h1">Өнөөдөр юу сурах вэ?</div>
+      <div class="goal"><div class="ring" id="hm-ring"><i id="hm-pct">0%</i></div><div><b>Өнөөдрийн зорилго</b><span id="hm-goal">0 / 20 давтсан</span></div></div>
     </div>
 
-    <div class="gram-entry big" onclick="openBook(1)">
-      <div class="gi bk">1</div>
-      <div class="gt"><b>1-р ном</b><span>Үг, дүрэм, дасгал · 1-10-р бүлэг</span></div>
-      <div class="ga">→</div>
+    <div class="bk-grid">
+      <div class="bkc" onclick="openBook(1)"><div class="cover c1">1</div><b>1-р ном</b><span id="bk1-sub">Үг, дүрэм, дасгал</span><div class="bar"><i id="bk1-bar"></i></div></div>
+      <div class="bkc" onclick="openBook(2)"><div class="cover c2">2</div><b>2-р ном</b><span id="bk2-sub">Үг, дүрэм, дасгал</span><div class="bar"><i id="bk2-bar"></i></div></div>
     </div>
 
-    <div class="gram-entry big" onclick="openBook(2)">
-      <div class="gi bk">2</div>
-      <div class="gt"><b>2-р ном</b><span>Үг · 1-8-р бүлэг</span></div>
-      <div class="ga">→</div>
+    <div class="home-sec">Тоглоом ба дасгал</div>
+    <div class="tile-grid g3">
+      <div class="tile" onclick="openLive()"><div class="gi live"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.4"/><circle cx="14" cy="8" r="2"/><path d="M2.8 16c.3-2.8 2-4.3 4.2-4.3s3.9 1.5 4.2 4.3"/><path d="M12.4 11.8c2 0 3.5 1.4 3.8 4"/></svg></div><b>Kahoot</b><span>Кодоор уралдана</span></div>
+      <div class="tile" onclick="openIrr()"><div class="gi irr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h3.5l3.5 9h6"/><path d="M3.5 14.5h3.5l3.5-9h6"/><path d="m14.5 3.5 2 2-2 2"/><path d="m14.5 12.5 2 2-2 2"/></svg></div><b>Дүрмийн бус</b><span>үгс · ㄷ ㅂ ㅅ</span></div>
+      <div class="tile" onclick="openNum()"><div class="gi num"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5 6 16.5"/><path d="M14 3.5 12.5 16.5"/><path d="M3.5 7.5h13"/><path d="M3 12.5h13"/></svg></div><b>Тоо</b><span>Тоолох үг</span></div>
     </div>
 
-    <div class="section-title">Нэмэлт</div>
-
-    <div class="gram-entry big" onclick="openGSearch('books')">
-      <div class="gi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.6 3.6"/></svg></div>
-      <div class="gt"><b>Дүрэм хайх</b></div>
-      <div class="ga">→</div>
-    </div>
-
-    <div class="gram-entry big" onclick="openListen()">
-      <div class="gi listen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8h-3Z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.7 5.5a6.5 6.5 0 0 1 0 9"/></svg></div>
-      <div class="gt"><b>Сонсгол</b><span>Багшийн аудио · 1A, 1B, 2A</span></div>
-      <div class="ga">→</div>
-    </div>
-
-    <div class="gram-entry big" onclick="openLive()">
-      <div class="gi live"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.4"/><circle cx="14" cy="8" r="2"/><path d="M2.8 16c.3-2.8 2-4.3 4.2-4.3s3.9 1.5 4.2 4.3"/><path d="M12.4 11.8c2 0 3.5 1.4 3.8 4"/></svg></div>
-      <div class="gt"><b>Хамтдаа тоглох</b><span>Кодоор нэгдэж бүгд зэрэг уралдана</span></div>
-      <div class="ga">→</div>
-    </div>
-
-    <div class="gram-entry big" onclick="openIrr()">
-      <div class="gi irr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h3.5l3.5 9h6"/><path d="M3.5 14.5h3.5l3.5-9h6"/><path d="m14.5 3.5 2 2-2 2"/><path d="m14.5 12.5 2 2-2 2"/></svg></div>
-      <div class="gt"><b>Дүрмийн бус үгс</b></div>
-      <div class="ga">→</div>
-    </div>
-
-    <div class="gram-entry big" onclick="openNum()">
-      <div class="gi num"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5 6 16.5"/><path d="M14 3.5 12.5 16.5"/><path d="M3.5 7.5h13"/><path d="M3 12.5h13"/></svg></div>
-      <div class="gt"><b>Тоо ба тоолох үг</b></div>
-      <div class="ga">→</div>
+    <div class="home-sec">Лавлах</div>
+    <div class="tile-grid g3">
+      <div class="tile" onclick="openGSearch('books')"><div class="gi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.6 3.6"/></svg></div><b>Дүрэм хайх</b><span>Бүх дүрмээс</span></div>
+      <div class="tile" onclick="openListen()"><div class="gi listen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8h-3Z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5"/><path d="M15.7 5.5a6.5 6.5 0 0 1 0 9"/></svg></div><b>Сонсгол</b><span>1A, 1B, 2A</span></div>
     </div>
   </div>
 
@@ -790,7 +860,7 @@
       <div class="gtitle">Үг ба дасгал</div>
     </div>
     <div class="mode-row" id="wtab-row">
-      <div class="mode-btn" data-tab="write" onclick="wTab('write')">Бичих</div>
+      <div class="mode-btn" data-tab="write" onclick="wTab('write')">Харах</div>
       <div class="mode-btn selected" data-tab="test" onclick="wTab('test')">Тест</div>
       <div class="mode-btn" data-tab="flash" onclick="wTab('flash')">Flashcard</div>
     </div>
@@ -970,13 +1040,18 @@
 
   <!-- LIVE GAME -->
   <div class="screen" id="screen-live">
-    <div class="gtop"><div class="close-btn" onclick="lvLeave()">←</div><div class="gtitle">Хамтдаа тоглох</div></div>
+    <div class="gtop"><div class="close-btn" onclick="lvLeave()">←</div><div class="gtitle">Kahoot</div></div>
     <div id="live-body"></div>
   </div>
 
   <div class="screen" id="screen-profile">
     <div class="gtop"><div class="close-btn" onclick="goBooks()">←</div><div class="gtitle">Профайл</div></div>
     <div id="pf-body"></div>
+  </div>
+
+  <div class="screen" id="screen-class">
+    <div class="gtop"><div class="close-btn" onclick="clExit()">←</div><div class="gtitle">Анги</div></div>
+    <div id="cl-body"></div>
   </div>
 
   <!-- GRAMMAR SEARCH -->
@@ -1160,6 +1235,13 @@
   </div>
 
 </div>
+
+<nav id="tabbar" class="tabbar">
+  <div class="tb on" data-k="home" onclick="goBooks()"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.2 10 3.8l6.5 5.4V16a.8.8 0 0 1-.8.8H4.3a.8.8 0 0 1-.8-.8V9.2Z"/><path d="M8 16.8v-4.6h4v4.6"/></svg></i>Нүүр</div>
+  <div class="tb" data-k="prac" onclick="goPractice()"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5v-12Z"/><path d="M4 16.5A1.5 1.5 0 0 0 5.5 18H16"/></svg></i>Дасгал</div>
+  <div class="tb" data-k="live" onclick="openLive()"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.4"/><circle cx="14" cy="8" r="2"/><path d="M2.8 16c.3-2.8 2-4.3 4.2-4.3s3.9 1.5 4.2 4.3"/><path d="M12.4 11.8c2 0 3.5 1.4 3.8 4"/></svg></i>Kahoot</div>
+  <div class="tb" data-k="prof" id="pf-btn" onclick="openProfile()"><i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 16.5c.6-3 3.1-4.6 6.2-4.6s5.6 1.6 6.2 4.6"/></svg><span id="pf-ini"></span></i>Профайл</div>
+</nav>
 
 <script>
 (function(){
@@ -1409,6 +1491,7 @@ updateStartBtn();
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
   document.getElementById(id).classList.add("active");
+  if(typeof updTab === "function") updTab(id);
 }
 function goHome(){
   showScreen("screen-home");
@@ -3003,6 +3086,7 @@ var SWIPE_BACK = {
   "screen-irr": function(){ goBooks(); },
   "screen-num": function(){ goBooks(); },
   "screen-profile": function(){ goBooks(); },
+  "screen-class": function(){ clExit(); },
   "screen-wr": function(){ wrExit(); },
   "screen-live": function(){ if(!LV.code) lvLeave(); }
 };
@@ -3864,18 +3948,20 @@ function lvLeave(){ lvStop(); goBooks(); }
 window.openLive = openLive; window.lvLeave = lvLeave; window.__LV = LV; window.__D1 = DATA1; window.__G2 = [GRAMMAR2, GQ2];
 
 function lvHome(){
+  updTab("screen-live");
   var b = lvBody();
   b.innerHTML = '<div class="lv-card"><div class="section-title">Нэгдэх</div>' +
     '<input class="gs-input" id="lv-code-in" inputmode="numeric" maxlength="4" placeholder="4 оронтой код" autocomplete="off">' +
     '<input class="gs-input" id="lv-name-in" maxlength="16" placeholder="Нэр" autocomplete="off" value="' + escapeHtml(lvName()) + '">' +
     '<button class="primary-btn" id="lv-join">Орох</button><div class="lv-msg" id="lv-msg1"></div></div>' +
-    '<div class="lv-card"><div class="section-title">Тоглоом үүсгэх (багш)</div>' +
+    '<button class="lv-dots" id="lv-dots" aria-label="Багш">&middot;&middot;&middot;</button>' +
+    '<div class="lv-card" id="lv-create-card" style="display:none"><div class="section-title">Тоглоом үүсгэх (багш)</div>' +
     '<div class="lv-hint">Төрөл (хэд хэдийг сонгож болно)</div><div class="gs-chips" id="lv-src"></div>' +
     '<div id="lv-chs"></div>' +
     '<div class="lv-hint">Асуултын тоо</div><div class="gs-chips" id="lv-n"></div>' +
     '<input class="gs-input" id="lv-n-in" inputmode="numeric" maxlength="2" placeholder="Эсвэл өөрөө бич (1-50)" autocomplete="off">' +
     '<button class="primary-btn" id="lv-create">Үүсгэх</button><div class="lv-msg" id="lv-msg2"></div></div>' +
-    '<button class="ghost-btn" onclick="lvLeave()">Буцах</button>';
+    '';
   var srcs = [["w1","1-р ном · үг"],["w2","2-р ном · үг"],["g1","1-р ном · дүрэм"],["g2","2-р ном · дүрэм"],["irr","Дүрмийн бус үг"],["num","Тоо ба тоолох үг"]];
   var chips = document.getElementById("lv-src");
   srcs.forEach(function(s){
@@ -3898,6 +3984,7 @@ function lvHome(){
     if(v >= 1){ LV.n = Math.min(50, v); nc.querySelectorAll(".chip").forEach(function(x){ x.classList.toggle("sel", parseInt(x.textContent, 10) === LV.n); }); }
   };
   lvChapChips();
+  document.getElementById("lv-dots").onclick = function(){ var c = document.getElementById("lv-create-card"); tchGate(this, c); };
   document.getElementById("lv-join").onclick = lvJoin;
   document.getElementById("lv-create").onclick = lvCreate;
   lvDbGet().then(function(d){
@@ -4096,6 +4183,7 @@ function lvBreakdown(qi){
   return h + '</div>';
 }
 function lvRender(){
+  updTab("screen-live");
   var g = LV.game, b = lvBody(); if(!g || !b) return;
   var host = lvIsHost(), h = "";
   clearInterval(LV.tick); LV.tick = null;
@@ -4148,7 +4236,7 @@ function lvRender(){
     h += '<button class="ghost-btn" onclick="lvLeave()">Гарах</button>';
     b.innerHTML = h;
     var nx = document.getElementById("lv-next"); if(nx) nx.onclick = lvNext;
-    if(canSpeak()) speakKo(rq.k);
+    if(host && canSpeak()) speakKo(rq.k);
   } else {
     var m = lvMine(); pfRecordGame(m);
     h = '<div class="lv-card center"><div class="lv-hint">Дүн</div>' + (host ? '' : '<div class="lv-big">' + m.rank + '-р байр · ' + m.score + ' оноо</div>') + '</div>' + lvBoard(10);
@@ -4297,8 +4385,67 @@ function pfLogin(name, pin){
     });
   });
 }
+var TCH_H = "c9bdc67eb07a160d89f0e05c903502d6bf5b1be4d38932e070e6308df5bd1f06";
+function tchOK(){ try{ return localStorage.getItem("tchOK") === "1"; }catch(e){ return false; } }
+function tchGate(dots, card){
+  var show = function(){ card.style.display = card.style.display === "none" ? "block" : "none"; };
+  if(tchOK()){ show(); return; }
+  var old = dots.parentNode.querySelector('.tch-box[data-for="' + dots.id + '"]');
+  if(old){ old.remove(); return; }
+  var box = document.createElement("div"); box.className = "lv-card tch-box"; box.dataset["for"] = dots.id;
+  box.innerHTML = '<input class="gs-input" type="password" placeholder="Багшийн код" autocomplete="off"><button class="primary-btn">Нээх</button><div class="lv-msg"></div>';
+  dots.parentNode.insertBefore(box, dots.nextSibling);
+  var inp = box.querySelector("input"), msg = box.querySelector(".lv-msg");
+  function go(){
+    pfHash("tch", inp.value.trim().toLowerCase()).then(function(h){
+      if(h === TCH_H){ try{ localStorage.setItem("tchOK", "1"); }catch(e){} box.remove(); card.style.display = "block"; }
+      else msg.textContent = "Код буруу байна.";
+    });
+  }
+  box.querySelector("button").onclick = go;
+  inp.onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); go(); } };
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 30);
+}
 function pfErr(e){ return typeof e === "string" ? e : "Холболт амжилтгүй боллоо. Дахин оролдоно уу."; }
+var TB_ON = {"screen-books":"home", "screen-menu":"prac", "screen-profile":"prof", "screen-live":"live"};
+function updTab(id){
+  id = id || (document.querySelector(".screen.active") || {}).id;
+  var m = TB_ON[id];
+  if(id === "screen-live" && LV && LV.code) m = null;
+  document.body.classList.toggle("tb-on", !!m);
+  document.querySelectorAll("#tabbar .tb").forEach(function(t){ t.classList.toggle("on", t.dataset.k === m); });
+  if(id === "screen-books") homeStats();
+}
+function homeStats(){
+  var t0 = new Date(); t0.setHours(0, 0, 0, 0); t0 = t0.getTime();
+  var today = 0, b1 = 0, b2 = 0, seen = {};
+  ["vocabMasteryV1", "flashKnownV1", "grammarMasteryV1"].forEach(function(k){
+    var m = {}; try{ m = JSON.parse(localStorage.getItem(k) || "{}") || {}; }catch(e){}
+    Object.keys(m).forEach(function(id){
+      var r = m[id];
+      if(r && typeof r === "object" && r.t >= t0) today++;
+      if(k !== "grammarMasteryV1" && (r === true || (r && r.c >= 1)) && !seen[id]){ seen[id] = 1; if(id.indexOf("b2:") === 0) b2++; else b1++; }
+    });
+  });
+  var goal = 20, pct = Math.min(100, Math.round(today / goal * 100));
+  var ring = document.getElementById("hm-ring"); if(ring) ring.style.background = "conic-gradient(#fff 0 " + pct + "%, rgba(255,255,255,.3) 0)";
+  var el = document.getElementById("hm-pct"); if(el) el.textContent = pct + "%";
+  el = document.getElementById("hm-goal"); if(el) el.textContent = Math.min(today, 99) + (today > 99 ? "+" : "") + " / " + goal + " давтсан";
+  el = document.getElementById("hm-hi"); if(el) el.textContent = PF.s ? "Сайн уу, " + PF.s.name : "Сайн уу";
+  function tot(D){ var n = 0; D.forEach(function(c){ n += c.words.length; }); return n; }
+  var e1 = document.getElementById("bk1-bar"), e2 = document.getElementById("bk2-bar");
+  if(e1) e1.style.width = Math.min(100, Math.round(b1 / tot(DATA1) * 100)) + "%";
+  if(e2) e2.style.width = Math.min(100, Math.round(b2 / tot(DATA2) * 100)) + "%";
+}
+function goPractice(){ openBook(BOOK); }
+window.goPractice = goPractice;
+function bkSubs(){
+  var a = document.getElementById("bk1-sub"), b = document.getElementById("bk2-sub");
+  if(a) a.textContent = DATA1.length + " бүлэг";
+  if(b) b.textContent = DATA2.length + " бүлэг · дүрэм " + GRAMMAR2[GRAMMAR2.length - 1].ch + " бүлэг";
+}
 function pfBoot(){
+  bkSubs(); updTab();
   pfLoadSession();
   pfRefreshEntry();
   if(!PF.s) return;
@@ -4331,8 +4478,10 @@ function pfRecordGame(m){
   }).then(function(){ PF.live += m.score; return pfPush(true); }).catch(function(){});
 }
 function pfRefreshEntry(){
-  var el = document.getElementById("pf-entry-sub");
-  if(el) el.textContent = PF.s ? (PF.s.name + " · ахиц хадгалагдаж байна") : "Нэвтэрч ахицаа хадгал";
+  var b = document.getElementById("pf-btn"), ini = document.getElementById("pf-ini");
+  if(b) b.classList.toggle("has", !!PF.s);
+  if(b) b.title = PF.s ? PF.s.name : "Профайл";
+  if(ini) ini.textContent = PF.s ? PF.s.name.trim().charAt(0).toUpperCase() : "";
 }
 function pfBody(){ return document.getElementById("pf-body"); }
 function openProfile(){ showScreen("screen-profile"); PF.askOut = false; pfRender(); }
@@ -4361,9 +4510,14 @@ function pfRender(){
     '<div class="pf-stats"><div><b>' + st.words + '</b><span>Сурсан үг</span></div><div><b>' + st.gram + '</b><span>Дүрмийн асуулт</span></div><div><b>' + Math.round(PF.live / 100) + '</b><span>Тоглоомын оноо</span></div></div>' +
     '<div class="lv-hint" id="pf-saved" style="margin-top:10px">' + (PF.s.t ? 'Сүүлд хадгалсан: ' + new Date(PF.s.t).toLocaleString() : 'Хадгалаагүй') + '</div>' +
     '<button class="ghost-btn" id="pf-save" style="margin-top:8px;width:100%">Одоо хадгалах</button></div>' +
+    '<div class="section-title">Анги</div><div id="pf-cls" class="lv-hint">Ачаалж байна...</div>' +
+    '<div class="lv-card"><input class="gs-input" id="cl-code" inputmode="numeric" maxlength="6" placeholder="Ангийн код (6 орон)" autocomplete="off"><button class="primary-btn" id="cl-join">Ангид нэгдэх</button><div class="lv-msg" id="cl-msg"></div></div>' +
+    '<button class="lv-dots" id="cl-dots" aria-label="Багш">&middot;&middot;&middot;</button>' +
+    '<div class="lv-card" id="cl-create-card" style="display:none"><div class="section-title">Анги үүсгэх (багш)</div><input class="gs-input" id="cl-name" maxlength="30" placeholder="Ангийн нэр" autocomplete="off"><button class="primary-btn" id="cl-create">Үүсгэх</button><div class="lv-msg" id="cl-msg2"></div></div>' +
     '<div class="section-title">Ангийн чансаа</div><div id="pf-lb" class="lv-hint">Ачаалж байна...</div>' +
     '<div class="section-title">Тоглоомын түүх</div><div id="pf-hist" class="lv-hint">Ачаалж байна...</div>' +
     '<button class="ghost-btn" id="pf-out" style="width:100%;margin-top:14px">Гарах</button><div class="lv-hint" id="pf-outmsg"></div>';
+  pfClsBind(); pfClsRender();
   document.getElementById("pf-save").onclick = function(){
     var bt = this; bt.disabled = true;
     pfPush(true).then(function(ok){ bt.disabled = false; var s = document.getElementById("pf-saved"); if(s) s.textContent = ok ? "Хадгаллаа: " + new Date(PF.s.t).toLocaleString() : "Хадгалж чадсангүй. Холболтоо шалгана уу."; });
@@ -4375,6 +4529,7 @@ function pfRender(){
     pfPush(true).then(function(ok){
       if(!ok){ m.textContent = "Хадгалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу."; bt.disabled = false; return; }
       PF_KEYS.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      try{ localStorage.removeItem("tchOK"); }catch(e){}
       PF.s = null; pfSaveSession(); location.reload();
     });
   };
@@ -4406,6 +4561,247 @@ function pfRender(){
   }).catch(function(){});
 }
 window.openProfile = openProfile;
+// ---------- CLASSES (groups, chat, teacher tools) ----------
+var CL = {code:null, info:null, members:[], msgs:[], unI:null, unM:null, unC:null, tab:"chat", sendT:0, open:{}, ask:null, gone:false};
+function clIsT(){ return !!(CL.info && PF.s && CL.info.teacher === PF.s.key); }
+function clBody(){ return document.getElementById("cl-body"); }
+function clStop(){
+  ["unI", "unM", "unC"].forEach(function(k){ if(CL[k]){ try{ CL[k](); }catch(e){} CL[k] = null; } });
+}
+function clSetCls(db, code, r, n){
+  var patch = {cls:{}}; patch.cls[code] = {r:r, n:n || ""};
+  return db.doc("profiles/" + PF.s.key).update(patch);
+}
+function pfClsRender(){
+  var el = document.getElementById("pf-cls"); if(!el || !PF.s) return;
+  lvDbGet().then(function(db){
+    if(!db) return;
+    return db.doc("profiles/" + PF.s.key).get().then(function(s){
+      var d = s.exists ? s.data() : {}, c = d.cls || {}, ks = Object.keys(c).filter(function(k){ return c[k] && c[k].r && c[k].r !== "x"; });
+      el = document.getElementById("pf-cls"); if(!el) return;
+      if(!ks.length){ el.textContent = "Ямар ч ангид ороогүй байна."; return; }
+      el.innerHTML = "";
+      ks.forEach(function(k){
+        var b = document.createElement("div"); b.className = "gram-entry big";
+        b.innerHTML = '<div class="gt"><b>' + escapeHtml(c[k].n || k) + '</b><span>' + (c[k].r === "t" ? "Багш" : "Сурагч") + ' · код ' + escapeHtml(k) + '</span></div><div class="ga">→</div>';
+        b.onclick = function(){ openClass(k); };
+        el.appendChild(b);
+      });
+    });
+  }).catch(function(){});
+}
+function pfClsBind(){
+  var dots = document.getElementById("cl-dots"); if(!dots) return;
+  dots.onclick = function(){ tchGate(dots, document.getElementById("cl-create-card")); };
+  document.getElementById("cl-join").onclick = function(){
+    var msg = document.getElementById("cl-msg"), code = document.getElementById("cl-code").value.trim();
+    if(!/^\d{6}$/.test(code)){ msg.textContent = "6 оронтой код оруулна уу."; return; }
+    msg.textContent = "Холбогдож байна...";
+    clJoin(code).then(function(){ openClass(code); }, function(e){ msg.textContent = pfErr(e); });
+  };
+  document.getElementById("cl-create").onclick = function(){
+    var msg = document.getElementById("cl-msg2"), name = document.getElementById("cl-name").value.trim();
+    if(name.length < 2){ msg.textContent = "Ангийн нэр оруулна уу."; return; }
+    msg.textContent = "Үүсгэж байна...";
+    clCreate(name).then(function(code){ openClass(code); }, function(e){ msg.textContent = pfErr(e); });
+  };
+}
+function clCreate(name){
+  return lvDbGet().then(function(db){
+    if(!db) throw "Энэ хувилбар дээр холбогдох боломжгүй байна.";
+    var code = String(Math.floor(100000 + Math.random() * 900000));
+    return db.doc("classes/" + code).get().then(function(s){
+      if(s.exists) throw "Дахин оролдоно уу.";
+      return db.doc("classes/" + code).set({name:name, teacher:PF.s.key, tn:PF.s.name, chat:true, t:Date.now()});
+    }).then(function(){ return clSetCls(db, code, "t", name); }).then(function(){ return code; });
+  });
+}
+function clJoin(code){
+  return lvDbGet().then(function(db){
+    if(!db) throw "Энэ хувилбар дээр холбогдох боломжгүй байна.";
+    return db.doc("classes/" + code).get().then(function(s){
+      if(!s.exists) throw "Ийм кодтой анги олдсонгүй.";
+      var info = s.data();
+      if(info.teacher === PF.s.key) return clSetCls(db, code, "t", info.name);
+      return db.doc("classes/" + code + "/members/" + PF.s.key).get().then(function(m){
+        if(m.exists && m.data().kicked) throw "Та энэ ангиас хасагдсан. Багшдаа хэлнэ үү.";
+        return db.doc("classes/" + code + "/members/" + PF.s.key).set({name:PF.s.name, t:Date.now()});
+      }).then(function(){ return clSetCls(db, code, "s", info.name); });
+    });
+  });
+}
+function openClass(code){
+  clStop();
+  CL.code = code; CL.info = null; CL.members = []; CL.msgs = []; CL.tab = "chat"; CL.open = {}; CL.ask = null; CL.gone = false;
+  showScreen("screen-class");
+  var b = clBody();
+  b.innerHTML = '<div id="cl-head"></div><div class="mode-row" id="cl-tabs"><div class="mode-btn selected" data-t="chat">Чат</div><div class="mode-btn" data-t="mem">Гишүүд</div></div>' +
+    '<div id="cl-list" class="cl-list"></div>' +
+    '<div id="cl-inbar" class="cl-inbar"><input class="gs-input" id="cl-in" maxlength="300" placeholder="Мессеж бич..." autocomplete="off"><button class="primary-btn" id="cl-send">Илгээх</button></div>';
+  document.querySelectorAll("#cl-tabs .mode-btn").forEach(function(t){
+    t.onclick = function(){ CL.tab = t.dataset.t; clRender(); };
+  });
+  document.getElementById("cl-send").onclick = clSend;
+  document.getElementById("cl-in").onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); clSend(); } };
+  lvDbGet().then(function(db){
+    if(!db){ document.getElementById("cl-list").textContent = "Холбогдож чадсангүй."; return; }
+    CL.unI = db.doc("classes/" + code).onSnapshot(function(s){
+      if(CL.code !== code) return;
+      if(!s.exists){ clGone("Анги устгагдсан байна."); return; }
+      CL.info = s.data(); clRender();
+    });
+    CL.unM = db.collection("classes/" + code + "/members").onSnapshot(function(s){
+      if(CL.code !== code) return;
+      CL.members = s.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
+      clCheckMe(); clRender();
+    });
+    CL.unC = db.collection("classes/" + code + "/msgs").onSnapshot(function(s){
+      if(CL.code !== code) return;
+      CL.msgs = s.docs.map(function(d){ var x = d.data(); x.id = d.id; return x; });
+      if(CL.tab === "chat") clRender();
+      if(clIsT() && CL.msgs.length > 300) clTrim(db);
+    });
+  });
+}
+function clGone(text){
+  if(CL.gone) return; CL.gone = true;
+  var code = CL.code; clStop();
+  lvDbGet().then(function(db){ if(db && PF.s) return clSetCls(db, code, "x", ""); }).catch(function(){});
+  var b = clBody(); if(b) b.innerHTML = '<div class="lv-card center"><div class="lv-msg">' + escapeHtml(text) + '</div></div><button class="primary-btn" style="width:100%" onclick="clExit()">Буцах</button>';
+}
+function clCheckMe(){
+  if(!CL.info || !PF.s || clIsT() || CL.gone) return;
+  var me = CL.members.filter(function(m){ return m.id === PF.s.key; })[0];
+  if(!me) { if(CL.members._seen) clGone("Та энэ ангид байхгүй байна."); }
+  else if(me.kicked) clGone("Та энэ ангиас хасагдсан байна.");
+  CL.members._seen = true;
+}
+function clTrim(db){
+  var ids = CL.msgs.map(function(m){ return m.id; }).sort();
+  ids.slice(0, ids.length - 200).forEach(function(id){ db.doc("classes/" + CL.code + "/msgs/" + id).delete().catch(function(){}); });
+}
+function clSend(){
+  var inp = document.getElementById("cl-in"); if(!inp || !CL.info || CL.gone) return;
+  var x = inp.value.trim(); if(!x) return;
+  if(CL.info.chat === false && !clIsT()) return;
+  if(Date.now() - CL.sendT < 800) return;
+  CL.sendT = Date.now(); inp.value = "";
+  var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  lvDbGet().then(function(db){ return db.doc("classes/" + CL.code + "/msgs/" + id).set({k:PF.s.key, n:PF.s.name, x:x, t:Date.now()}); }).catch(function(){});
+}
+function clTime(t){ var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+function clRender(){
+  var info = CL.info, list = document.getElementById("cl-list"); if(!info || !list || CL.gone) return;
+  var T = clIsT(), act = CL.members.filter(function(m){ return !m.kicked; });
+  document.getElementById("cl-head").innerHTML = '<div class="lv-card"><div class="section-title" style="margin:0">' + escapeHtml(info.name) + '</div><div class="lv-hint">Код: <b>' + escapeHtml(CL.code) + '</b> · Багш: ' + escapeHtml(info.tn || "") + ' · ' + act.length + ' сурагч</div></div>';
+  document.querySelectorAll("#cl-tabs .mode-btn").forEach(function(t){
+    t.classList.toggle("selected", t.dataset.t === CL.tab);
+    if(t.dataset.t === "mem") t.textContent = "Гишүүд (" + act.length + ")";
+  });
+  var bar = document.getElementById("cl-inbar"), inp = document.getElementById("cl-in");
+  var closed = info.chat === false;
+  bar.style.display = CL.tab === "chat" ? "flex" : "none";
+  inp.disabled = closed && !T; inp.placeholder = closed && !T ? "Чат түр хаагдсан" : "Мессеж бич...";
+  if(CL.tab === "chat") clRenderChat(list, T); else clRenderMembers(list, T, act);
+}
+function clRenderChat(list, T){
+  var near = list.scrollHeight - list.scrollTop - list.clientHeight < 80 || !list.dataset.init;
+  list.dataset.init = "1";
+  var msgs = CL.msgs.slice().sort(function(a, b){ return a.id < b.id ? -1 : 1; }).slice(-100);
+  var kicked = {}; CL.members.forEach(function(m){ if(m.kicked) kicked[m.id] = 1; });
+  var h = "";
+  msgs.forEach(function(m){
+    if(kicked[m.k]) return;
+    var mine = PF.s && m.k === PF.s.key, tm = CL.info && m.k === CL.info.teacher;
+    h += '<div class="cl-msg' + (mine ? ' mine' : '') + '"><div class="cl-mh"><b>' + escapeHtml(m.n || "?") + '</b>' + (tm ? ' <i>Багш</i>' : '') + ' <span>' + clTime(m.t || 0) + '</span>' +
+      (T ? ' <a class="cl-del" data-id="' + escapeHtml(m.id) + '">×</a>' : '') + '</div><div class="cl-mt">' + escapeHtml(m.x || "") + '</div></div>';
+  });
+  list.innerHTML = h || '<div class="lv-hint center">Мессеж алга. Эхлээд бичээрэй.</div>';
+  list.querySelectorAll(".cl-del").forEach(function(a){
+    a.onclick = function(){ lvDbGet().then(function(db){ return db.doc("classes/" + CL.code + "/msgs/" + a.dataset.id).delete(); }).catch(function(){}); };
+  });
+  if(near) list.scrollTop = list.scrollHeight;
+}
+function clAgo(t){
+  if(!t) return "мэдэгдэхгүй";
+  var m = Math.round((Date.now() - t) / 60000);
+  if(m < 2) return "дөнгөж сая"; if(m < 60) return m + " мин өмнө";
+  if(m < 1440) return Math.round(m / 60) + " цагийн өмнө"; return Math.round(m / 1440) + " хоногийн өмнө";
+}
+function clRenderMembers(list, T, act){
+  var h = "";
+  if(T){
+    h += '<div class="cl-tools"><button class="ghost-btn" id="cl-chat">' + (CL.info.chat === false ? 'Чат нээх' : 'Чат түр хаах') + '</button>' +
+      '<button class="ghost-btn" id="cl-del-class">' + (CL.ask === "class" ? 'Тийм, анги устгах' : 'Анги устгах') + '</button></div>';
+  }
+  var sorted = CL.members.slice().sort(function(a, b){ return (a.name || "") < (b.name || "") ? -1 : 1; });
+  if(!sorted.length) h += '<div class="lv-hint center">Одоогоор сурагч алга. Кодыг ангийнханд хэлнэ үү.</div>';
+  sorted.forEach(function(m){
+    h += '<div class="cl-mem' + (m.kicked ? ' off' : '') + '" data-id="' + escapeHtml(m.id) + '"><div class="cl-mr"><b>' + escapeHtml(m.name || m.id) + '</b>' + (m.kicked ? ' <i>хасагдсан</i>' : '');
+    if(T) h += '<span class="cl-acts"><a class="cl-info" data-id="' + escapeHtml(m.id) + '">' + (CL.open[m.id] ? 'Хаах' : 'Дэлгэрэнгүй') + '</a> <a class="cl-kick" data-id="' + escapeHtml(m.id) + '">' + (m.kicked ? 'Буцаах' : (CL.ask === m.id ? 'Тийм, хасах' : 'Хасах')) + '</a></span>';
+    h += '</div>' + (CL.open[m.id] ? '<div class="cl-det" id="cl-det-' + escapeHtml(m.id) + '">Ачаалж байна...</div>' : '') + '</div>';
+  });
+  if(!T) h += '<button class="ghost-btn" id="cl-leave" style="width:100%;margin-top:12px">' + (CL.ask === "leave" ? 'Тийм, ангиас гарах' : 'Ангиас гарах') + '</button>';
+  list.innerHTML = h;
+  var keep = list.scrollTop;
+  var bt = document.getElementById("cl-chat"); if(bt) bt.onclick = function(){
+    lvDbGet().then(function(db){ return db.doc("classes/" + CL.code).update({chat: CL.info.chat === false}); }).catch(function(){});
+  };
+  bt = document.getElementById("cl-del-class"); if(bt) bt.onclick = function(){
+    if(CL.ask !== "class"){ CL.ask = "class"; clRender(); return; }
+    clDeleteClass();
+  };
+  bt = document.getElementById("cl-leave"); if(bt) bt.onclick = function(){
+    if(CL.ask !== "leave"){ CL.ask = "leave"; clRender(); return; }
+    lvDbGet().then(function(db){
+      return db.doc("classes/" + CL.code + "/members/" + PF.s.key).delete().then(function(){ return clSetCls(db, CL.code, "x", ""); });
+    }).then(function(){ clExit(); }, function(){ clExit(); });
+  };
+  list.querySelectorAll(".cl-kick").forEach(function(a){
+    a.onclick = function(){
+      var id = a.dataset.id, m = CL.members.filter(function(x){ return x.id === id; })[0];
+      if(m && m.kicked){ lvDbGet().then(function(db){ return db.doc("classes/" + CL.code + "/members/" + id).set({name:m.name, t:Date.now()}); }).catch(function(){}); return; }
+      if(CL.ask !== id){ CL.ask = id; clRender(); return; }
+      CL.ask = null;
+      lvDbGet().then(function(db){ return db.doc("classes/" + CL.code + "/members/" + id).set({name:m.name, kicked:true, t:Date.now()}); }).catch(function(){});
+    };
+  });
+  list.querySelectorAll(".cl-info").forEach(function(a){
+    a.onclick = function(){ var id = a.dataset.id; CL.open[id] = !CL.open[id]; clRender(); if(CL.open[id]) clDetail(id); };
+  });
+  Object.keys(CL.open).forEach(function(id){ if(CL.open[id]) clDetail(id); });
+  list.scrollTop = keep;
+}
+function clDetail(id){
+  lvDbGet().then(function(db){
+    return Promise.all([db.doc("lb/" + id).get(), db.doc("profiles/" + id).get()]).then(function(r){
+      var el = document.getElementById("cl-det-" + id); if(!el) return;
+      var lb = r[0].exists ? r[0].data() : null, pr = r[1].exists ? r[1].data() : null;
+      if(!lb && !pr){ el.textContent = "Мэдээлэл алга."; return; }
+      var st = lb || pfStats((pr && pr.prog) || {}), games = (pr && pr.games) || {};
+      var gk = Object.keys(games).sort(function(a, b){ return (games[b].t || 0) - (games[a].t || 0); }).slice(0, 5);
+      var h = '<div class="pf-stats"><div><b>' + (st.words || 0) + '</b><span>Сурсан үг</span></div><div><b>' + (st.gram || 0) + '</b><span>Дүрмийн асуулт</span></div><div><b>' + Math.round(pfLiveSum(games) / 100) + '</b><span>Тоглоомын оноо</span></div></div>' +
+        '<div class="lv-hint">Сүүлд идэвхтэй: ' + clAgo((pr && pr.t) || (lb && lb.t)) + '</div>';
+      if(gk.length){
+        h += '<div class="lv-board" style="margin-top:6px">';
+        gk.forEach(function(k){ var x = games[k]; h += '<div class="lv-row"><span class="n">' + x.r + '</span><span class="nm">' + new Date(x.t).toLocaleDateString() + ' · ' + x.n + ' тоглогч</span><b>' + x.s + '</b></div>'; });
+        h += '</div>';
+      } else h += '<div class="lv-hint">Kahoot тоглоогүй.</div>';
+      el.innerHTML = h;
+    });
+  }).catch(function(){});
+}
+function clDeleteClass(){
+  var code = CL.code, ids = CL.members.map(function(m){ return m.id; }), mids = CL.msgs.map(function(m){ return m.id; });
+  clStop();
+  lvDbGet().then(function(db){
+    var ps = ids.map(function(i){ return db.doc("classes/" + code + "/members/" + i).delete(); }).concat(mids.map(function(i){ return db.doc("classes/" + code + "/msgs/" + i).delete(); }));
+    return Promise.all(ps).then(function(){ return db.doc("classes/" + code).delete(); }).then(function(){ return clSetCls(db, code, "x", ""); });
+  }).then(function(){ clExit(); }, function(){ clExit(); });
+}
+function clExit(){ clStop(); CL.code = null; showScreen("screen-profile"); pfRender(); }
+window.clExit = clExit;
+
 
 function goBooks(){ showScreen("screen-books"); }
 function openBook(n){
