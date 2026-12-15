@@ -4551,9 +4551,9 @@ function pfRender(){
     '<div class="lv-hint" id="pf-saved" style="margin-top:10px">' + (PF.s.t ? 'Сүүлд хадгалсан: ' + new Date(PF.s.t).toLocaleString() : 'Хадгалаагүй') + '</div>' +
     '<button class="ghost-btn" id="pf-save" style="margin-top:8px;width:100%">Одоо хадгалах</button></div>' +
     '<div class="section-title">Анги</div><div id="pf-cls" class="lv-hint">Ачаалж байна...</div>' +
-    '<div class="lv-card"><input class="gs-input" id="cl-code" inputmode="numeric" maxlength="6" placeholder="Ангийн код (6 орон)" autocomplete="off"><button class="primary-btn" id="cl-join">Ангид нэгдэх</button><div class="lv-msg" id="cl-msg"></div></div>' +
+    '<div class="lv-card"><input class="gs-input" id="cl-code" maxlength="12" placeholder="Ангийн код" autocomplete="off" autocapitalize="off"><button class="primary-btn" id="cl-join">Ангид нэгдэх</button><div class="lv-msg" id="cl-msg"></div></div>' +
     '<button class="lv-dots" id="cl-dots" aria-label="Багш">&middot;&middot;&middot;</button>' +
-    '<div class="lv-card" id="cl-create-card" style="display:none"><div class="section-title">Анги үүсгэх (багш)</div><input class="gs-input" id="cl-name" maxlength="30" placeholder="Ангийн нэр" autocomplete="off"><button class="primary-btn" id="cl-create">Үүсгэх</button><div class="lv-msg" id="cl-msg2"></div></div>' +
+    '<div class="lv-card" id="cl-create-card" style="display:none"><div class="section-title">Анги үүсгэх (багш)</div><input class="gs-input" id="cl-name" maxlength="30" placeholder="Ангийн нэр" autocomplete="off"><input class="gs-input" id="cl-ccode" maxlength="12" placeholder="Ангийн код (өөрөө зохио, хоосон бол автомат)" autocomplete="off" autocapitalize="off"><div class="lv-hint" style="margin-bottom:8px">Код 4-12 тэмдэгт: латин үсэг, тоо. Жишээ нь 10a2026.</div><button class="primary-btn" id="cl-create">Үүсгэх</button><div class="lv-msg" id="cl-msg2"></div></div>' +
     '<div class="section-title">Ангийн чансаа</div><div id="pf-lb" class="lv-hint">Ачаалж байна...</div>' +
     '<div class="section-title">Тоглоомын түүх</div><div id="pf-hist" class="lv-hint">Ачаалж байна...</div>' +
     '<button class="ghost-btn" id="pf-out" style="width:100%;margin-top:14px">Гарах</button><div class="lv-hint" id="pf-outmsg"></div>';
@@ -4642,24 +4642,26 @@ function pfClsBind(){
   var dots = document.getElementById("cl-dots"); if(!dots) return;
   dots.onclick = function(){ tchGate(dots, document.getElementById("cl-create-card")); };
   document.getElementById("cl-join").onclick = function(){
-    var msg = document.getElementById("cl-msg"), code = document.getElementById("cl-code").value.trim();
-    if(!/^\d{6}$/.test(code)){ msg.textContent = "6 оронтой код оруулна уу."; return; }
+    var msg = document.getElementById("cl-msg"), code = document.getElementById("cl-code").value.trim().toLowerCase();
+    if(!/^[a-z0-9]{4,12}$/.test(code)){ msg.textContent = "Ангийн кодоо зөв оруулна уу (4-12 тэмдэгт, латин үсэг, тоо)."; return; }
     msg.textContent = "Холбогдож байна...";
     clJoin(code).then(function(){ openClass(code); }, function(e){ msg.textContent = pfErr(e); });
   };
   document.getElementById("cl-create").onclick = function(){
     var msg = document.getElementById("cl-msg2"), name = document.getElementById("cl-name").value.trim();
+    var cc = document.getElementById("cl-ccode").value.trim().toLowerCase();
     if(name.length < 2){ msg.textContent = "Ангийн нэр оруулна уу."; return; }
+    if(cc && !/^[a-z0-9]{4,12}$/.test(cc)){ msg.textContent = "Код 4-12 тэмдэгт, зөвхөн латин үсэг, тоо байна."; return; }
     msg.textContent = "Үүсгэж байна...";
-    clCreate(name).then(function(code){ openClass(code); }, function(e){ msg.textContent = pfErr(e); });
+    clCreate(name, cc).then(function(code){ openClass(code); }, function(e){ msg.textContent = pfErr(e); });
   };
 }
-function clCreate(name){
+function clCreate(name, custom){
   return lvDbGet().then(function(db){
     if(!db) throw "Энэ хувилбар дээр холбогдох боломжгүй байна.";
-    var code = String(Math.floor(100000 + Math.random() * 900000));
+    var code = custom || String(Math.floor(100000 + Math.random() * 900000));
     return db.doc("classes/" + code).get().then(function(s){
-      if(s.exists) throw "Дахин оролдоно уу.";
+      if(s.exists) throw custom ? "Энэ код авагдсан байна. Өөр код сонгоно уу." : "Дахин оролдоно уу.";
       return db.doc("classes/" + code).set({name:name, teacher:PF.s.key, tn:PF.s.name, chat:true, t:Date.now()});
     }).then(function(){ return clSetCls(db, code, "t", name); }).then(function(){ return code; });
   });
