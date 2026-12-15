@@ -615,6 +615,7 @@
 
   /* no back arrows / card arrows: swipe to go back */
   .gtop .close-btn{display:none;}
+  @media (hover:hover) and (pointer:fine){ .gtop .close-btn{display:flex;} }
   .gram-entry .ga{display:none;}
 
   /* IRREGULAR VERBS */
@@ -946,7 +947,7 @@
 
   <!-- LIVE GAME -->
   <div class="screen" id="screen-live">
-    <div class="gtop"><div class="gtitle">Хамтдаа тоглох</div></div>
+    <div class="gtop"><div class="close-btn" onclick="lvLeave()">←</div><div class="gtitle">Хамтдаа тоглох</div></div>
     <div id="live-body"></div>
   </div>
 
@@ -3489,7 +3490,7 @@ function lvHome(){
     '<input class="gs-input" id="lv-n-in" inputmode="numeric" maxlength="2" placeholder="Эсвэл өөрөө бич (1-50)" autocomplete="off">' +
     '<button class="primary-btn" id="lv-create">Үүсгэх</button><div class="lv-msg" id="lv-msg2"></div></div>' +
     '<button class="ghost-btn" onclick="lvLeave()">Буцах</button>';
-  var srcs = [["w1","1-р ном · үг"],["w2","2-р ном · үг"],["g1","1-р ном · дүрэм"],["g2","2-р ном · дүрэм"]];
+  var srcs = [["w1","1-р ном · үг"],["w2","2-р ном · үг"],["g1","1-р ном · дүрэм"],["g2","2-р ном · дүрэм"],["irr","Дүрмийн бус үг"],["num","Тоо ба тоолох үг"]];
   var chips = document.getElementById("lv-src");
   srcs.forEach(function(s){
     var c = document.createElement("div"); c.className = "chip" + (LV.srcs[s[0]] ? " sel" : ""); c.textContent = s[1];
@@ -3522,12 +3523,14 @@ function lvHome(){
 }
 function lvPick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 function lvChapList(src){
+  if(src === "irr") return IRR.map(function(c){ return {ch:c.k, t:c.title}; });
+  if(src === "num") return NUM.map(function(c){ return {ch:c.k, t:c.label}; });
   if(src === "w1" || src === "w2") return (src === "w1" ? DATA1 : DATA2).map(function(c){ return {ch:c.ch, t:c.ch + ". " + c.title}; });
   var seen = {}, out = [];
   (src === "g1" ? GQ1 : GQ2).forEach(function(q){ if(q.t === "fill" && !seen[q.ch]){ seen[q.ch] = 1; out.push({ch:q.ch, t:q.ch + "-р бүлэг"}); } });
   return out.sort(function(x, y){ return x.ch - y.ch; });
 }
-var LV_SRCN = {w1:"1-р ном · үг", w2:"2-р ном · үг", g1:"1-р ном · дүрэм", g2:"2-р ном · дүрэм"};
+var LV_SRCN = {w1:"1-р ном · үг", w2:"2-р ном · үг", g1:"1-р ном · дүрэм", g2:"2-р ном · дүрэм", irr:"Дүрмийн бус үг", num:"Тоо ба тоолох үг"};
 function lvChapChips(){
   var box = document.getElementById("lv-chs"); if(!box) return;
   box.innerHTML = "";
@@ -3555,6 +3558,13 @@ function lvChapChips(){
 function lvBuild(src, n){
   var qs = [], sel = LV.chs[src] || {}, any = Object.keys(sel).length > 0;
   function inSel(ch){ return !any || sel[ch]; }
+  if(src === "irr" || src === "num"){
+    var pool2 = src === "irr" ? iBuildPool(Object.keys(sel)) : nBuildPool(Object.keys(sel));
+    shuffle(pool2.filter(function(x){ return x.opts && x.opts.length === 4 && x.opts.indexOf(x.ans) > -1; })).slice(0, n).forEach(function(x){
+      qs.push({p:x.prompt, s:x.mn, o:x.opts, a:x.opts.indexOf(x.ans), k:x.ans});
+    });
+    return qs;
+  }
   if(src === "w1" || src === "w2"){
     var D = src === "w1" ? DATA1 : DATA2, pool = [], seen = {}, all = [], seenA = {};
     D.forEach(function(ch){ ch.words.forEach(function(w){
