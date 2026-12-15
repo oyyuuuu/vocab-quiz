@@ -647,6 +647,9 @@
   /* LIVE GAME */
   .gram-entry .gi.live{background:rgba(230,69,88,.16);color:#e64558;}
   #live-body{display:flex;flex-direction:column;gap:12px;}
+  .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;}
+  .pf-stats b{display:block;font-size:22px;}
+  .pf-stats span{font-size:12px;opacity:.7;}
   .lv-card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;}
   .lv-card.center{text-align:center;}
   .lv-card .gs-input{margin-bottom:10px;}
@@ -695,6 +698,12 @@
 
   <!-- BOOKS (landing) -->
   <div class="screen active" id="screen-books">
+    <div class="gram-entry big" onclick="openProfile()">
+      <div class="gi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 16.5c.6-3 3.1-4.6 6.2-4.6s5.6 1.6 6.2 4.6"/></svg></div>
+      <div class="gt"><b>Профайл</b><span id="pf-entry-sub">Нэвтэрч ахицаа хадгал, чансаа хар</span></div>
+      <div class="ga">→</div>
+    </div>
+
     <div class="gram-entry big" onclick="openBook(1)">
       <div class="gi bk">1</div>
       <div class="gt"><b>1-р ном</b><span>Үг, дүрэм, дасгал · 1-10-р бүлэг</span></div>
@@ -949,6 +958,11 @@
   <div class="screen" id="screen-live">
     <div class="gtop"><div class="close-btn" onclick="lvLeave()">←</div><div class="gtitle">Хамтдаа тоглох</div></div>
     <div id="live-body"></div>
+  </div>
+
+  <div class="screen" id="screen-profile">
+    <div class="gtop"><div class="close-btn" onclick="goBooks()">←</div><div class="gtitle">Профайл</div></div>
+    <div id="pf-body"></div>
   </div>
 
   <!-- GRAMMAR SEARCH -->
@@ -3657,7 +3671,7 @@ function lvPid(){
   try{ var v = localStorage.getItem("lvPid"); if(!v){ v = "p" + Math.random().toString(36).slice(2, 10); localStorage.setItem("lvPid", v); } return v; }
   catch(e){ if(!LV._pid) LV._pid = "p" + Math.random().toString(36).slice(2, 10); return LV._pid; }
 }
-function lvName(){ try{ return localStorage.getItem("lvName") || ""; }catch(e){ return ""; } }
+function lvName(){ if(typeof pfName === "function" && pfName()) return pfName(); try{ return localStorage.getItem("lvName") || ""; }catch(e){ return ""; } }
 function lvIsHost(){ return !!(LV.game && LV.game.host === lvPid()); }
 function lvBody(){ return document.getElementById("live-body"); }
 var LV_FB_URL = "https://korean-quiz-7759c-default-rtdb.firebaseio.com";
@@ -4032,7 +4046,7 @@ function lvRender(){
     var nx = document.getElementById("lv-next"); if(nx) nx.onclick = lvNext;
     if(canSpeak()) speakKo(rq.k);
   } else {
-    var m = lvMine();
+    var m = lvMine(); pfRecordGame(m);
     h = '<div class="lv-card center"><div class="lv-hint">Дүн</div>' + (host ? '' : '<div class="lv-big">' + m.rank + '-р байр · ' + m.score + ' оноо</div>') + '</div>' + lvBoard(10);
     if(host) h += '<button class="primary-btn" id="lv-del">Тоглоомыг хаах</button>';
     h += '<button class="ghost-btn" onclick="lvLeave()">Гарах</button>';
@@ -4068,6 +4082,226 @@ function lvAnswer(i){
   var ms = Date.now() - LV.qStart, patch = {a:{}}; patch.a[g.qi] = [i, ms];
   LV.db.doc("games/" + LV.code + "/players/" + lvPid()).update(patch).catch(function(){});
 }
+
+// ---------- PROFILE ----------
+var PF_KEYS = ["vocabQuizStateV1","vocabMasteryV1","grammarQuizStateV1","grammarQuizStateB2V1","grammarMasteryV1","flashKnownV1"];
+var PF = {s:null, lastPush:"", live:0, busy:false, rec:null, askOut:false};
+function pfLoadSession(){ try{ var r = localStorage.getItem("pfSession"); PF.s = r ? JSON.parse(r) : null; }catch(e){ PF.s = null; } }
+function pfSaveSession(){ try{ if(PF.s) localStorage.setItem("pfSession", JSON.stringify(PF.s)); else localStorage.removeItem("pfSession"); }catch(e){} }
+function pfName(){ return PF.s ? PF.s.name : ""; }
+function pfKey(n){ return String(n || "").trim().toLowerCase().replace(/[^a-z0-9а-яёөү]+/g, "_").replace(/^_+|_+$/g, ""); }
+function pfHash(key, pin){
+  var s = "kq1:" + key + ":" + pin;
+  try{
+    if(window.crypto && window.crypto.subtle && window.TextEncoder){
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+      });
+    }
+  }catch(e){}
+  var h = 5381; for(var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return Promise.resolve("d" + h.toString(16));
+}
+function pfLocal(){
+  var o = {};
+  PF_KEYS.forEach(function(k){ try{ var v = localStorage.getItem(k); if(v !== null) o[k] = v; }catch(e){} });
+  return o;
+}
+function pfMerge(a, b){
+  if(a === undefined || a === null) return b;
+  if(b === undefined || b === null) return a;
+  if(typeof a === "number" && typeof b === "number") return Math.max(a, b);
+  if(typeof a === "boolean" && typeof b === "boolean") return a || b;
+  if(typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)){
+    var o = {};
+    Object.keys(a).forEach(function(k){ o[k] = pfMerge(a[k], b[k]); });
+    Object.keys(b).forEach(function(k){ if(!(k in o)) o[k] = b[k]; });
+    return o;
+  }
+  return a;
+}
+function pfCanon(str){
+  try{
+    var walk = function(v){
+      if(v && typeof v === "object"){
+        if(Array.isArray(v)) return v.map(walk);
+        var o = {}; Object.keys(v).sort().forEach(function(k){ o[k] = walk(v[k]); }); return o;
+      }
+      return v;
+    };
+    return JSON.stringify(walk(JSON.parse(str)));
+  }catch(e){ return str; }
+}
+function pfMergeProg(local, remote){
+  var out = {}, changed = false;
+  PF_KEYS.forEach(function(k){
+    var a = local[k], b = remote ? remote[k] : undefined, m;
+    if(a === undefined && b === undefined) return;
+    if(a === undefined) m = b;
+    else if(b === undefined) m = a;
+    else { try{ m = JSON.stringify(pfMerge(JSON.parse(a), JSON.parse(b))); }catch(e){ m = a; } }
+    out[k] = m;
+    if(a === undefined || pfCanon(m) !== pfCanon(a)) changed = true;
+  });
+  return {prog:out, changed:changed};
+}
+function pfApplyLocal(prog){ Object.keys(prog).forEach(function(k){ try{ localStorage.setItem(k, prog[k]); }catch(e){} }); }
+function pfCount(raw){
+  try{ var m = JSON.parse(raw || "{}"), n = 0; Object.keys(m).forEach(function(k){ var r = m[k]; if(r === true || (r && r.c >= 1)) n++; }); return n; }
+  catch(e){ return 0; }
+}
+function pfStats(pr){ return {words: pfCount(pr.vocabMasteryV1) + pfCount(pr.flashKnownV1), gram: pfCount(pr.grammarMasteryV1)}; }
+function pfTotal(st, live){ return st.words + st.gram + Math.round((live || 0) / 100); }
+function pfLiveSum(games){ var s = 0; Object.keys(games || {}).forEach(function(k){ s += (games[k] && games[k].s) || 0; }); return s; }
+function pfPush(force){
+  if(!PF.s || PF.busy) return Promise.resolve(false);
+  var snap = pfLocal(), str = JSON.stringify(snap);
+  if(!force && str === PF.lastPush) return Promise.resolve(true);
+  PF.busy = true;
+  var ok = false;
+  return lvDbGet().then(function(db){
+    if(!db) throw 0;
+    var st = pfStats(snap), t = Date.now();
+    return db.doc("profiles/" + PF.s.key).update({prog:snap, t:t}).then(function(){
+      return db.doc("lb/" + PF.s.key).set({name:PF.s.name, words:st.words, gram:st.gram, live:PF.live, t:t});
+    }).then(function(){ PF.lastPush = str; PF.s.t = t; pfSaveSession(); ok = true; });
+  }).catch(function(){}).then(function(){ PF.busy = false; return ok; });
+}
+function pfLogin(name, pin){
+  name = String(name || "").trim();
+  var key = pfKey(name);
+  if(name.length < 2 || name.length > 16 || !key) return Promise.reject("Нэр 2-16 тэмдэгт, кирилл эсвэл латин үсэгтэй байна.");
+  if(!/^\d{4}$/.test(pin)) return Promise.reject("PIN нь 4 оронтой тоо байна.");
+  return Promise.all([lvDbGet(), pfHash(key, pin)]).then(function(r){
+    var db = r[0], h = r[1];
+    if(!db) throw "Энэ хувилбар дээр холбогдох боломжгүй байна.";
+    return db.doc("profiles/" + key).get().then(function(s){
+      var local = pfLocal(), changed = false;
+      if(!s.exists){
+        PF.live = 0;
+        return db.doc("profiles/" + key).set({name:name, h:h, prog:local, t:Date.now()}).then(function(){
+          PF.s = {name:name, key:key, t:Date.now()}; pfSaveSession(); PF.lastPush = ""; return pfPush(true).then(function(){ return false; });
+        });
+      }
+      var d = s.data();
+      if(d.h !== h) throw "PIN буруу байна.";
+      var mr = pfMergeProg(local, d.prog || {});
+      pfApplyLocal(mr.prog); changed = mr.changed;
+      PF.live = pfLiveSum(d.games);
+      PF.s = {name:d.name || name, key:key, t:d.t || 0}; pfSaveSession(); PF.lastPush = "";
+      return pfPush(true).then(function(){ return changed; });
+    });
+  });
+}
+function pfErr(e){ return typeof e === "string" ? e : "Холболт амжилтгүй боллоо. Дахин оролдоно уу."; }
+function pfBoot(){
+  pfLoadSession();
+  pfRefreshEntry();
+  if(!PF.s) return;
+  setTimeout(function(){
+    lvDbGet().then(function(db){
+      if(!db) return;
+      return db.doc("profiles/" + PF.s.key).get().then(function(s){
+        if(!s.exists) return;
+        var d = s.data(), mr = pfMergeProg(pfLocal(), d.prog || {});
+        PF.live = pfLiveSum(d.games);
+        if(mr.changed){
+          var did = false; try{ did = sessionStorage.getItem("pfReloaded") === "1"; }catch(e){}
+          pfApplyLocal(mr.prog);
+          if(!did){ try{ sessionStorage.setItem("pfReloaded", "1"); }catch(e){} location.reload(); }
+        } else { try{ sessionStorage.removeItem("pfReloaded"); }catch(e){} }
+      });
+    }).catch(function(){});
+  }, 600);
+  setInterval(function(){ if(!document.hidden) pfPush(false); }, 20000);
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) pfPush(false); });
+  window.addEventListener("pagehide", function(){ pfPush(false); });
+}
+function pfRecordGame(m){
+  if(!PF.s || lvIsHost() || PF.rec === LV.code) return;
+  PF.rec = LV.code;
+  var gk = LV.code + "-" + Date.now().toString(36), rec = {s:m.score, r:m.rank, n:m.total, t:Date.now()};
+  lvDbGet().then(function(db){
+    var patch = {games:{}}; patch.games[gk] = rec;
+    return db.doc("profiles/" + PF.s.key).update(patch);
+  }).then(function(){ PF.live += m.score; return pfPush(true); }).catch(function(){});
+}
+function pfRefreshEntry(){
+  var el = document.getElementById("pf-entry-sub");
+  if(el) el.textContent = PF.s ? (PF.s.name + " · ахиц хадгалагдаж байна") : "Нэвтэрч ахицаа хадгал, чансаа хар";
+}
+function pfBody(){ return document.getElementById("pf-body"); }
+function openProfile(){ showScreen("screen-profile"); PF.askOut = false; pfRender(); }
+function pfRender(){
+  var b = pfBody(); if(!b) return;
+  if(!PF.s){
+    b.innerHTML = '<div class="lv-card"><div class="section-title">Нэвтрэх</div>' +
+      '<input class="gs-input" id="pf-name" maxlength="16" placeholder="Нэр" autocomplete="off">' +
+      '<input class="gs-input" id="pf-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 оронтой PIN" autocomplete="off">' +
+      '<button class="primary-btn" id="pf-go">Нэвтрэх / Бүртгүүлэх</button><div class="lv-msg" id="pf-msg"></div></div>' +
+      '<div class="lv-hint">Анх удаа бол шинэ профайл үүснэ. Энэ төхөөрөмж дээрх ахиц профайлд нэмэгдэнэ. Нэр, PIN-ээ санаарай.</div>';
+    var go = document.getElementById("pf-go");
+    function submit(){
+      var msg = document.getElementById("pf-msg"); msg.textContent = "Холбогдож байна..."; go.disabled = true;
+      pfLogin(document.getElementById("pf-name").value, document.getElementById("pf-pin").value).then(function(changed){
+        pfRefreshEntry();
+        if(changed) location.reload(); else pfRender();
+      }, function(e){ msg.textContent = pfErr(e); go.disabled = false; });
+    }
+    go.onclick = submit;
+    document.getElementById("pf-pin").onkeydown = function(e){ if(e.key === "Enter") submit(); };
+    return;
+  }
+  var snap = pfLocal(), st = pfStats(snap);
+  b.innerHTML = '<div class="lv-card"><div class="section-title">' + escapeHtml(PF.s.name) + '</div>' +
+    '<div class="pf-stats"><div><b>' + st.words + '</b><span>Сурсан үг</span></div><div><b>' + st.gram + '</b><span>Дүрмийн асуулт</span></div><div><b>' + Math.round(PF.live / 100) + '</b><span>Тоглоомын оноо</span></div></div>' +
+    '<div class="lv-hint" id="pf-saved" style="margin-top:10px">' + (PF.s.t ? 'Сүүлд хадгалсан: ' + new Date(PF.s.t).toLocaleString() : 'Хадгалаагүй') + '</div>' +
+    '<button class="ghost-btn" id="pf-save" style="margin-top:8px;width:100%">Одоо хадгалах</button></div>' +
+    '<div class="section-title">Ангийн чансаа</div><div id="pf-lb" class="lv-hint">Ачаалж байна...</div>' +
+    '<div class="section-title">Тоглоомын түүх</div><div id="pf-hist" class="lv-hint">Ачаалж байна...</div>' +
+    '<button class="ghost-btn" id="pf-out" style="width:100%;margin-top:14px">Гарах</button><div class="lv-hint" id="pf-outmsg"></div>';
+  document.getElementById("pf-save").onclick = function(){
+    var bt = this; bt.disabled = true;
+    pfPush(true).then(function(ok){ bt.disabled = false; var s = document.getElementById("pf-saved"); if(s) s.textContent = ok ? "Хадгаллаа: " + new Date(PF.s.t).toLocaleString() : "Хадгалж чадсангүй. Холболтоо шалгана уу."; });
+  };
+  document.getElementById("pf-out").onclick = function(){
+    var m = document.getElementById("pf-outmsg");
+    if(!PF.askOut){ PF.askOut = true; this.textContent = "Тийм, гарах"; m.textContent = "Энэ төхөөрөмж дээрх ахиц цэвэрлэгдэнэ. Профайлд хадгалагдсан хэвээр үлдэнэ."; return; }
+    var bt = this; bt.disabled = true; m.textContent = "Хадгалж байна...";
+    pfPush(true).then(function(ok){
+      if(!ok){ m.textContent = "Хадгалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу."; bt.disabled = false; return; }
+      PF_KEYS.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      PF.s = null; pfSaveSession(); location.reload();
+    });
+  };
+  lvDbGet().then(function(db){
+    if(!db) return;
+    var done = false, un;
+    un = db.collection("lb").onSnapshot(function(s){
+      if(done) return; done = true; setTimeout(function(){ try{ if(un) un(); }catch(e){} }, 0);
+      var rows = s.docs.map(function(d){ var x = d.data(); x.id = d.id; x.tot = pfTotal({words:x.words || 0, gram:x.gram || 0}, x.live); return x; });
+      rows.sort(function(a, c){ return c.tot - a.tot; });
+      var h = '<div class="lv-board">';
+      rows.slice(0, 15).forEach(function(x, i){
+        h += '<div class="lv-row' + (x.id === PF.s.key ? ' me' : '') + '"><span class="n">' + (i + 1) + '</span><span class="nm">' + escapeHtml(x.name || "?") + '</span><b>' + x.tot + '</b></div>';
+      });
+      h += '</div><div class="lv-hint">Оноо = сурсан үг + дүрмийн асуулт + тоглоомын оноо / 100</div>';
+      var el = document.getElementById("pf-lb"); if(el) el.innerHTML = rows.length ? h : "Одоогоор хэн ч алга.";
+    });
+    return db.doc("profiles/" + PF.s.key).get().then(function(s){
+      var el = document.getElementById("pf-hist"); if(!el) return;
+      var d = s.exists ? s.data() : {}, g = d.games || {}, ks = Object.keys(g).sort(function(a, c){ return (g[c].t || 0) - (g[a].t || 0); });
+      if(s.exists) PF.live = pfLiveSum(g);
+      if(!ks.length){ el.textContent = "Тоглоом тоглоогүй байна."; return; }
+      var h = '<div class="lv-board">';
+      ks.slice(0, 10).forEach(function(k){
+        var x = g[k]; h += '<div class="lv-row"><span class="n">' + x.r + '</span><span class="nm">' + new Date(x.t).toLocaleDateString() + ' · ' + x.n + ' тоглогч</span><b>' + x.s + '</b></div>';
+      });
+      el.innerHTML = h + '</div>';
+    });
+  }).catch(function(){});
+}
+window.openProfile = openProfile;
 
 function goBooks(){ showScreen("screen-books"); }
 function openBook(n){
@@ -4112,6 +4346,7 @@ window.goHome = goHome;
 window.exitQuiz = exitQuiz;
 window.nextQuestion = nextQuestion;
 
+pfBoot();
 })();
 </script>
 
