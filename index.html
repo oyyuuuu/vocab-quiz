@@ -1646,11 +1646,11 @@ function pickDistractors(q, reverse){
     var val = reverse ? c.kr : c.mn;
     if(val === correctVal) return;
     var s = 0;
-    if(c.cls === qi.cls){ s += 4; if(c.cls === "hada") s += 1; }
-    if(c.ch === q.ch) s += 1.5;
+    if(c.cls === qi.cls){ s += 2.5; if(c.cls === "hada") s += 0.5; }
+    if(c.ch === q.ch) s += 4;
     var diff = Math.abs(val.length - correctVal.length);
     s += reverse ? (3 - Math.min(3, diff)) : (3 - Math.min(3, diff/4));
-    s += Math.min(2, sharedCount(q.kr, c.kr)) * 2;
+    s += Math.min(2, sharedCount(q.kr, c.kr)) * 0.8;
     if(stemShare(qi.tok, c.tok)) s += 2;
     s += Math.random() * 2.5;
     scored.push({val:val, s:s});
